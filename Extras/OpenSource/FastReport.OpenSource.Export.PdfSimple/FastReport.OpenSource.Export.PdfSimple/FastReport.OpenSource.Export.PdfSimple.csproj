@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
@@ -17,7 +17,7 @@
     <PackageProjectUrl>https://www.fast-report.com/products/fast-report-net</PackageProjectUrl>
     <Authors>Fast Reports Inc.</Authors>
     <Product>FastReport</Product>
-    <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.Export.PdfSimple</PackageId>
+    <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.iTOSConsult.Export.PdfSimple</PackageId>
     <PackageTags>reporting, reports, pdf, core, skia, skiasharp, linux, net10</PackageTags>
     <Version>2026.2.0</Version>
     <Configurations>Debug;Release</Configurations>

@@ -74,7 +74,7 @@ partial class Program
 
             if (Path.GetFileName(proj) == "FastReport.OpenSource.Web.csproj")
             {
-                ValidateWebPackageAssets(OutDir, "FastReport.OpenSource.Skia.Web", versionNum);
+                ValidateWebPackageAssets(OutDir, "FastReport.OpenSource.Skia.iTOSConsult.Web", versionNum);
             }
         }
     }

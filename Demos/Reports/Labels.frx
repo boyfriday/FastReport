@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Created="01/17/2008 17:08:04" ReportInfo.Modified="03/29/2023 23:25:04" ReportInfo.CreatorVersion="1.0.0.0">
+  <Styles Name="Standard">
+    <Style Name="Title" Font="Segoe UI, 12pt, style=Bold"/>
+    <Style Name="Header" Font="Segoe UI, 10pt, style=Bold"/>
+    <Style Name="Group" Font="Segoe UI, 10pt, style=Bold"/>
+    <Style Name="Data" Font="Segoe UI, 10pt"/>
+    <Style Name="Footer" Font="Segoe UI, 10pt"/>
+    <Style Name="EvenRows" Fill.Color="WhiteSmoke" Font="Segoe UI, 10pt"/>
+  </Styles>
+  <Dictionary>
+    <TableDataSource Name="Categories" ReferenceName="NorthWind.Categories" DataType="System.Int32" Enabled="true">
+      <Column Name="CategoryID" DataType="System.Int32"/>
+      <Column Name="CategoryName" DataType="System.String"/>
+      <Column Name="Description" DataType="System.String"/>
+      <Column Name="Picture" DataType="System.Byte[]" BindableControl="Picture"/>
+    </TableDataSource>
+    <TableDataSource Name="Products" ReferenceName="NorthWind.Products" DataType="System.Int32" Enabled="true">
+      <Column Name="ProductID" DataType="System.Int32"/>
+      <Column Name="ProductName" DataType="System.String"/>
+      <Column Name="SupplierID" Enabled="false" DataType="System.Int32"/>
+      <Column Name="CategoryID" DataType="System.Int32"/>
+      <Column Name="QuantityPerUnit" DataType="System.String"/>
+      <Column Name="UnitPrice" DataType="System.Decimal"/>
+      <Column Name="UnitsInStock" DataType="System.Int16"/>
+      <Column Name="UnitsOnOrder" Enabled="false" DataType="System.Int16"/>
+      <Column Name="ReorderLevel" Enabled="false" DataType="System.Int16"/>
+      <Column Name="Discontinued" DataType="System.Boolean" BindableControl="CheckBox"/>
+      <Column Name="EAN13" DataType="System.String"/>
+    </TableDataSource>
+    <Relation Name="CategoriesProducts" ReferenceName="NorthWind.CategoriesProducts" ParentDataSource="Categories" ChildDataSource="Products" ParentColumns="CategoryID" ChildColumns="CategoryID" Enabled="true"/>
+  </Dictionary>
+  <ReportPage Name="Page1" Columns.Count="2" Columns.Width="95" Columns.Positions="0,95" Watermark.Font="Segoe UI, 60pt">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2" Height="75.6" CanGrow="true">
+      <TextObject Name="Text25" Left="189" Width="529.2" Height="56.7" Text="PRODUCT LABELS" VertAlign="Center" Font="Segoe UI, 24pt, style=Bold" TextFill.Color="DimGray"/>
+      <TextObject Name="Text26" Width="56.7" Height="56.7" Text="Ṅ" VertAlign="Center" Font="Segoe UI, 36pt, style=Bold" TextFill.Color="DimGray"/>
+      <TextObject Name="Text27" Left="56.7" Top="9.45" Width="94.5" Height="37.8" Border.Lines="Left" Text="NORTHWIND&#13;&#10;TRADERS" Padding="10, 0, 2, 0" VertAlign="Center" Font="Segoe UI, 9pt" TextFill.Color="DimGray"/>
+    </ReportTitleBand>
+    <DataBand Name="Data1" Top="77.6" Width="359.1" Height="179.55" CanGrow="true" DataSource="Products">
+      <TableObject Name="Table1" Left="9.45" Top="9.45" Width="340.2" Height="160.65">
+        <TableColumn Name="Column1" Width="151.2"/>
+        <TableColumn Name="Column2" Width="189"/>
+        <TableRow Name="Row1" Height="28.35">
+          <TableCell Name="Cell1" Border.Lines="Bottom" Border.Color="White" Fill.Color="DarkSeaGreen" Text="[Products.ProductName]" Padding="5, 0, 0, 0" VertAlign="Center" Font="Segoe UI, 12pt, style=Bold" TextFill.Color="White" ColSpan="2"/>
+          <TableCell Name="Cell2" Fill.Color="WhiteSmoke" VertAlign="Center" Font="Segoe UI, 9pt" TextFill.Color="DimGray"/>
+        </TableRow>
+        <TableRow Name="Row2" Height="75.6">
+          <TableCell Name="Cell6" Border.Lines="Right, Bottom" Border.Color="White" Fill.Color="WhiteSmoke" Padding="5, 2, 0, 2" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold" TextFill.Color="DimGray" ColSpan="2">
+            <BarcodeObject Name="Barcode1" Left="94.5" Top="9.45" Width="128.75" Height="56.7" DataColumn="Products.EAN13" Barcode="EAN13"/>
+          </TableCell>
+          <TableCell Name="Cell7" Border.Lines="Bottom" Border.Color="White" Fill.Color="WhiteSmoke" Padding="2, 2, 2, 2" VertAlign="Center" Font="Segoe UI, 9pt" TextFill.Color="DimGray"/>
+        </TableRow>
+        <TableRow Name="Row5">
+          <TableCell Name="Cell18" Border.Lines="Right, Bottom" Border.Color="White" Fill.Color="WhiteSmoke" Text="Category:" Padding="5, 2, 0, 2" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold" TextFill.Color="DimGray"/>
+          <TableCell Name="Cell19" Border.Lines="Bottom" Border.Color="White" Fill.Color="WhiteSmoke" Text="[Products.Categories.CategoryName]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" VertAlign="Center" Font="Segoe UI, 9pt" TextFill.Color="DimGray"/>
+        </TableRow>
+        <TableRow Name="Row3">
+          <TableCell Name="Cell11" Border.Lines="Right, Bottom" Border.Color="White" Fill.Color="WhiteSmoke" Text="Unit Price:" Padding="5, 2, 0, 2" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold" TextFill.Color="DimGray"/>
+          <TableCell Name="Cell12" Border.Lines="Bottom" Border.Color="White" Fill.Color="WhiteSmoke" Text="[Products.UnitPrice]" Padding="2, 2, 2, 2" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" VertAlign="Center" Font="Segoe UI, 9pt" TextFill.Color="DimGray"/>
+        </TableRow>
+        <TableRow Name="Row4">
+          <TableCell Name="Cell16" Border.Lines="Right, Bottom" Border.Color="White" Fill.Color="WhiteSmoke" Text="Quantity per Unit:" Padding="5, 2, 0, 2" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold" TextFill.Color="DimGray"/>
+          <TableCell Name="Cell17" Border.Lines="Bottom" Border.Color="White" Fill.Color="WhiteSmoke" Text="[Products.QuantityPerUnit]" Padding="2, 2, 2, 2" VertAlign="Center" Font="Segoe UI, 9pt" TextFill.Color="DimGray"/>
+        </TableRow>
+      </TableObject>
+      <Sort>
+        <Sort Expression="[Products.ProductName]"/>
+      </Sort>
+    </DataBand>
+    <PageFooterBand Name="PageFooter1" Top="259.15" Width="718.2" Height="28.35" Fill.Color="WhiteSmoke">
+      <TextObject Name="Text12" Left="567" Width="141.75" Height="28.35" Text="[PageN]" HorzAlign="Right" VertAlign="Center" Font="Segoe UI, 9pt"/>
+      <TextObject Name="Text13" Left="9.45" Width="217.35" Height="28.35" Cursor="Hand" Hyperlink.Value="https://www.fast-report.com/products/fast-report-net" Text="Generated by FastReport" VertAlign="Center" Font="Segoe UI, 9pt, style=Underline" TextFill.Color="Blue"/>
+    </PageFooterBand>
+  </ReportPage>
+</Report>

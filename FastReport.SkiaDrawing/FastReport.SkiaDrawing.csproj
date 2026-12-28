@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591;1573;1572;1570;CS0618</NoWarn>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\FastReport.OpenSource.snk</AssemblyOriginatorKeyFile>
+
+    <AssemblyName>FastReport.SkiaDrawing</AssemblyName>
+    <RootNamespace>System.Drawing</RootNamespace>
+    <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.Drawing</PackageId>
+    <RepositoryUrl>https://github.com/boyfriday/fastreport-open-source-skia</RepositoryUrl>
+    <Version>2026.2.0</Version>
+    <Authors>Fast Reports Inc.;OpenSource Contributors</Authors>
+    <Company>Fast Reports Inc.</Company>
+    <Product>FastReport</Product>
+    <Copyright>Copyright © Fast Reports Inc.</Copyright>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageLicenseFile>FastReport MIT license.md</PackageLicenseFile>
+    <PackageIcon>frlogo192.png</PackageIcon>
+    <PackageProjectUrl>https://github.com/boyfriday/fastreport-open-source-skia</PackageProjectUrl>
+    <PackageTags>reporting, reports, skia, skiasharp, drawing, linux, net10, fastreport</PackageTags>
+    <Description>
+      Cross-platform MIT-licensed SkiaSharp drawing backend for FastReport OpenSource on .NET 8 and .NET 10.
+      Replaces System.Drawing.Common with SkiaSharp and SkiaSharp.NativeAssets.Linux for seamless Windows, Linux, and macOS rendering.
+    </Description>
+
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+  </PropertyGroup>
+
+  <Import Project="..\UsedPackages.version" />
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="$(SkiaSharpNativeAssetsLinuxVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\Pack\FastReport MIT license.md" Pack="true" PackagePath="" Visible="false" />
+    <None Include="..\Pack\frlogo192.png" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
+
+</Project>

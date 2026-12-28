@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <DefineConstants>$(DefineConstants);SKIA</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>../../../FastReport.Plugins.snk</AssemblyOriginatorKeyFile>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <Copyright>Fast Reports Inc.</Copyright>
+    <Company>Fast Reports Inc.</Company>
+    <PackageLicenseFile>FastReport MIT license.md</PackageLicenseFile>
+    <PackageIcon>frlogo192.png</PackageIcon>
+    <PackageProjectUrl>https://www.fast-report.com/products/fast-report-net</PackageProjectUrl>
+    <Authors>Fast Reports Inc.</Authors>
+    <Product>FastReport</Product>
+    <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.Export.PdfSimple</PackageId>
+    <PackageTags>reporting, reports, pdf, core, skia, skiasharp, linux, net10</PackageTags>
+    <Version>2026.2.0</Version>
+    <Configurations>Debug;Release</Configurations>
+    <Description>
+      Simple PDF export plugin for FastReport Open Source (SkiaSharp edition) on .NET 8 and .NET 10.
+      Uses SkiaSharp and SkiaSharp.NativeAssets.Linux instead of System.Drawing.Common for full cross-platform PDF rendering.
+    </Description>
+    <RepositoryUrl>https://github.com/boyfriday/fastreport-open-source-skia</RepositoryUrl>
+
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\FastReport.OpenSource\FastReport.OpenSource.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\..\..\Pack\FastReport MIT license.md" Pack="true" PackagePath="" Visible="false" />
+    <None Include="..\..\..\..\Pack\frlogo192.png" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
+
+</Project>

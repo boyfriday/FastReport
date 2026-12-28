@@ -1,0 +1,82 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <SignAssembly>true</SignAssembly>
+    <PackageIcon>frlogo192.png</PackageIcon>
+    <AssemblyOriginatorKeyFile>../FastReport.OpenSource.snk</AssemblyOriginatorKeyFile>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <Copyright>Fast Reports Inc.</Copyright>
+    <Company>Fast Reports Inc.</Company>
+    <PackageLicenseUrl></PackageLicenseUrl>
+    <PackageLicenseFile>FastReport MIT license.md</PackageLicenseFile>
+    <PackageProjectUrl>https://www.fast-report.com/products/fast-report-net</PackageProjectUrl>
+    <Authors>Fast Reports Inc.</Authors>
+    <Product>FastReport</Product>
+    <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia</PackageId>
+    <PackageIconUrl></PackageIconUrl>
+    <PackageTags>reporting, reports, pdf, html, mvc, core, skia, skiasharp, linux, net10</PackageTags>
+    <Version>2026.2.0</Version>
+    <Configurations>Debug;Release</Configurations>
+    <AssemblyName>FastReport</AssemblyName>
+    <RootNamespace>FastReport</RootNamespace>
+    <Description>
+      FastReport Open Source (SkiaSharp edition) provides a free cross-platform report generator for .NET 8 and .NET 10.
+      Uses SkiaSharp and SkiaSharp.NativeAssets.Linux instead of System.Drawing.Common for full Windows, Linux, and macOS compatibility.
+      - Band-oriented report generator with 13 band types, sub-reports, tables, matrices, barcodes, shapes, images, and report inheritance.
+      - Export to HTML, BMP, PNG, JPEG, GIF, TIFF, and PDF (via FastReport.OpenSource.Export.PdfSimple.Skia).
+    </Description>
+    <RepositoryUrl>https://github.com/boyfriday/fastreport-open-source-skia</RepositoryUrl>
+
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DefineConstants>TRACE;DOTNET_4;READONLY_STRUCTS;FROPENSOURCE;CROSSPLATFORM;SKIA</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+    <DefineConstants>$(DefineConstants);DEBUG;</DefineConstants>
+  </PropertyGroup>
+
+  <!--Import version-info of referenced packages-->
+  <Import Project="..\UsedPackages.version" />
+
+  <Import Project="..\FastReport.Base\FastReport.Base.csproj" />
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\FastReport\Resources\**" Exclude="..\FastReport\Resources\Ribbon\**;..\FastReport\Resources\RibbonNew\**;..\FastReport\Resources\MSChart\**;..\FastReport\Resources\Images\**;..\FastReport\Resources\**\*.cur;..\FastReport\Resources\**\*.frx;..\FastReport\Resources\*.png;..\FastReport\Resources\labels.dat;..\FastReport\Resources\Pdf\**;..\FastReport\Resources\SVG\**;..\FastReport\Resources\OoXML\**;">
+      <Link>Resources\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\Pack\FastReport MIT license.md">
+      <Pack>True</Pack>
+      <PackagePath></PackagePath>
+    </None>
+    <None Include="..\Pack\frlogo192.png">
+      <Pack>True</Pack>
+      <PackagePath></PackagePath>
+    </None>
+    <None Include="..\Pack\FastReport.OpenSource.Skia\**">
+      <Visible>false</Visible>
+      <Pack>True</Pack>
+      <PackagePath></PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FastReport.Compat\FastReport.Compat\FastReport.Compat.csproj" />
+    <ProjectReference Include="..\FastReport.SkiaDrawing\FastReport.SkiaDrawing.csproj" />
+  </ItemGroup>
+
+</Project>

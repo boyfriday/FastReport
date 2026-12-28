@@ -1,0 +1,144 @@
+name: Publish NuGet (Trusted Publishing)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Package version to publish (e.g. 2026.2.0)'
+        required: true
+        default: '2026.2.0'
+        type: string
+      package_id_prefix:
+        description: 'Optional NuGet PackageId prefix (e.g. BoyFriday. if FastReport.* is reserved on nuget.org)'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: 'Build, test, and pack without pushing to nuget.org'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  id-token: write # Required for NuGet Trusted Publishing (OIDC)
+  contents: read
+
+jobs:
+  publish:
+    name: Build, Test, Pack & Push to NuGet
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Linux font dependencies for SkiaSharp
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1 fonts-dejavu-core fonts-liberation
+
+      - name: Setup .NET 8 and .NET 10 SDKs
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Setup Node.js (for FastReport.OpenSource.Skia.Web assets)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Resolve package version
+        id: meta
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.version }}"
+            PREFIX="${{ inputs.package_id_prefix }}"
+          else
+            TAG="${{ github.event.release.tag_name }}"
+            VERSION="${TAG#v}"
+            PREFIX=""
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "prefix=$PREFIX" >> "$GITHUB_OUTPUT"
+          echo "Publishing version: $VERSION (prefix: '${PREFIX}')"
+
+      - name: Restore dependencies
+        run: |
+          dotnet restore FastReport.SkiaDrawing/FastReport.SkiaDrawing.csproj
+          dotnet restore FastReport.Compat/FastReport.Compat/FastReport.Compat.csproj
+          dotnet restore FastReport.OpenSource/FastReport.OpenSource.csproj
+          dotnet restore Extras/OpenSource/FastReport.OpenSource.Export.PdfSimple/FastReport.OpenSource.Export.PdfSimple/FastReport.OpenSource.Export.PdfSimple.csproj
+          dotnet restore FastReport.Core.Web/FastReport.OpenSource.Web.csproj
+          dotnet restore Tools/FastReport.Tests.OpenSource/FastReport.Tests.OpenSource.csproj
+          dotnet restore Extras/OpenSource/FastReport.OpenSource.Export.PdfSimple/FastReport.OpenSource.Export.PdfSimple.Tests/FastReport.OpenSource.Export.PdfSimple.Tests.csproj
+
+      - name: Run unit & SkiaSharp rendering tests (net8.0 & net10.0)
+        run: |
+          dotnet test Tools/FastReport.Tests.OpenSource/FastReport.Tests.OpenSource.csproj -c Release --no-restore
+          dotnet test Extras/OpenSource/FastReport.OpenSource.Export.PdfSimple/FastReport.OpenSource.Export.PdfSimple.Tests/FastReport.OpenSource.Export.PdfSimple.Tests.csproj -c Release --no-restore
+
+      - name: Pack NuGet packages
+        env:
+          CI: true
+        run: |
+          rm -rf fr_packages
+          VERSION="${{ steps.meta.outputs.version }}"
+          PREFIX="${{ steps.meta.outputs.prefix }}"
+
+          for proj in \
+            "FastReport.SkiaDrawing/FastReport.SkiaDrawing.csproj" \
+            "FastReport.Compat/FastReport.Compat/FastReport.Compat.csproj" \
+            "FastReport.OpenSource/FastReport.OpenSource.csproj" \
+            "Extras/OpenSource/FastReport.OpenSource.Export.PdfSimple/FastReport.OpenSource.Export.PdfSimple/FastReport.OpenSource.Export.PdfSimple.csproj" \
+            "FastReport.Core.Web/FastReport.OpenSource.Web.csproj"
+          do
+            dotnet pack "$proj" -c Release -o fr_packages \
+              -p:Version="$VERSION" \
+              -p:PackageIdPrefix="$PREFIX"
+          done
+
+          ls -lh fr_packages
+
+      - name: Upload packed NuGet artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages-${{ steps.meta.outputs.version }}
+          path: fr_packages/*.nupkg
+          retention-days: 30
+
+      - name: NuGet Login (Trusted Publishing)
+        if: ${{ !inputs.dry_run }}
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: BoyFriday
+
+      - name: Push packages to nuget.org (in dependency order)
+        if: ${{ !inputs.dry_run }}
+        shell: bash
+        run: |
+          VERSION="${{ steps.meta.outputs.version }}"
+          PREFIX="${{ steps.meta.outputs.prefix }}"
+          API_KEY="${{ steps.nuget-login.outputs.NUGET_API_KEY }}"
+          SOURCE="https://api.nuget.org/v3/index.json"
+
+          for pkg in \
+            "${PREFIX}FastReport.OpenSource.Skia.Drawing.${VERSION}.nupkg" \
+            "${PREFIX}FastReport.OpenSource.Skia.Compat.${VERSION}.nupkg" \
+            "${PREFIX}FastReport.OpenSource.Skia.${VERSION}.nupkg" \
+            "${PREFIX}FastReport.OpenSource.Skia.Export.PdfSimple.${VERSION}.nupkg" \
+            "${PREFIX}FastReport.OpenSource.Skia.Web.${VERSION}.nupkg"
+          do
+            echo "Pushing fr_packages/$pkg ..."
+            dotnet nuget push "fr_packages/$pkg" \
+              --api-key "$API_KEY" \
+              --source "$SOURCE" \
+              --skip-duplicate
+          done

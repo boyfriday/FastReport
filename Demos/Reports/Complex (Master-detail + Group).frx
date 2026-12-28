@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Description="Demonstrates the master-detail report with groups. To create a report like this one:&#13;&#10;- go &quot;Report|Configure Bands...&quot; menu and create the report structure.&#13;&#10;&#13;&#10;The page can contain service bands such as page header, report title, and one or several data bands or groups.&#13;&#10;Each data band can contain one or several data bands or groups.&#13;&#10;Each group can contain either a nested group or a data band.&#13;&#10;&#13;&#10;Learn how to build this report on the Fast Reports Academy channel http://fast.report/e837d" ReportInfo.Created="01/18/2008 00:04:46" ReportInfo.Modified="04/07/2023 17:48:42" ReportInfo.CreatorVersion="1.0.0.0">
+  <Styles>
+    <Style Name="EvenRows" Fill.Color="Linen" Font="Arial, 10pt"/>
+  </Styles>
+  <Dictionary>
+    <TableDataSource Name="Customers" ReferenceName="NorthWind.Customers" DataType="System.Int32" Enabled="true">
+      <Column Name="CustomerID" DataType="System.String"/>
+      <Column Name="CompanyName" DataType="System.String"/>
+      <Column Name="ContactName" DataType="System.String"/>
+      <Column Name="ContactTitle" DataType="System.String"/>
+      <Column Name="Address" DataType="System.String"/>
+      <Column Name="City" DataType="System.String"/>
+      <Column Name="Region" DataType="System.String"/>
+      <Column Name="PostalCode" DataType="System.String"/>
+      <Column Name="Country" DataType="System.String"/>
+      <Column Name="Phone" DataType="System.String"/>
+      <Column Name="Fax" DataType="System.String"/>
+    </TableDataSource>
+    <TableDataSource Name="Orders" ReferenceName="NorthWind.Orders" DataType="System.Int32" Enabled="true">
+      <Column Name="OrderID" DataType="System.Int32"/>
+      <Column Name="CustomerID" DataType="System.String"/>
+      <Column Name="EmployeeID" DataType="System.Int32"/>
+      <Column Name="OrderDate" DataType="System.DateTime"/>
+      <Column Name="RequiredDate" DataType="System.DateTime"/>
+      <Column Name="ShippedDate" DataType="System.DateTime"/>
+      <Column Name="ShipVia" DataType="System.Int32"/>
+      <Column Name="Freight" DataType="System.Decimal"/>
+      <Column Name="ShipName" DataType="System.String"/>
+      <Column Name="ShipAddress" DataType="System.String"/>
+      <Column Name="ShipCity" DataType="System.String"/>
+      <Column Name="ShipRegion" DataType="System.String"/>
+      <Column Name="ShipPostalCode" DataType="System.String"/>
+      <Column Name="ShipCountry" DataType="System.String"/>
+      <Column Name="Latitude" DataType="System.Double"/>
+      <Column Name="Longitude" DataType="System.Double"/>
+    </TableDataSource>
+    <TableDataSource Name="Order Details" ReferenceName="NorthWind.Order Details" DataType="System.Int32" Enabled="true">
+      <Column Name="OrderID" DataType="System.Int32"/>
+      <Column Name="ProductID" DataType="System.Int32"/>
+      <Column Name="UnitPrice" DataType="System.Decimal"/>
+      <Column Name="Quantity" DataType="System.Int16"/>
+      <Column Name="Discount" DataType="System.Single"/>
+    </TableDataSource>
+    <TableDataSource Name="Products" ReferenceName="NorthWind.Products" DataType="System.Int32" Enabled="true">
+      <Column Name="ProductID" DataType="System.Int32"/>
+      <Column Name="ProductName" DataType="System.String"/>
+      <Column Name="SupplierID" DataType="System.Int32"/>
+      <Column Name="CategoryID" DataType="System.Int32"/>
+      <Column Name="QuantityPerUnit" DataType="System.String"/>
+      <Column Name="UnitPrice" DataType="System.Decimal"/>
+      <Column Name="UnitsInStock" DataType="System.Int16"/>
+      <Column Name="UnitsOnOrder" DataType="System.Int16"/>
+      <Column Name="ReorderLevel" DataType="System.Int16"/>
+      <Column Name="Discontinued" DataType="System.Boolean" BindableControl="CheckBox"/>
+      <Column Name="EAN13" DataType="System.String"/>
+    </TableDataSource>
+    <Relation Name="CustomersOrders" ReferenceName="NorthWind.CustomersOrders" ParentDataSource="Customers" ChildDataSource="Orders" ParentColumns="CustomerID" ChildColumns="CustomerID" Enabled="true"/>
+    <Relation Name="OrdersOrderDetails" ReferenceName="NorthWind.OrdersOrderDetails" ParentDataSource="Orders" ChildDataSource="Order Details" ParentColumns="OrderID" ChildColumns="OrderID" Enabled="true"/>
+    <Relation Name="ProductsOrderDetails" ReferenceName="NorthWind.ProductsOrderDetails" ParentDataSource="Products" ChildDataSource="Order Details" ParentColumns="ProductID" ChildColumns="ProductID" Enabled="true"/>
+    <Total Name="SumOfOrder" Expression="[Order Details.UnitPrice] * (1 - (decimal)[Order Details.Discount]) * [Order Details.Quantity]" Evaluator="Data1" PrintOn="DataFooter1"/>
+  </Dictionary>
+  <ReportPage Name="Page1" Watermark.Font="Arial, 60pt">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2" Height="47.25" CanGrow="true">
+      <TextObject Name="Text6" Width="718.2" Height="37.8" Text="CUSTOMERS ORDERS" HorzAlign="Center" VertAlign="Center" Font="Segoe UI, 14pt, style=Bold"/>
+    </ReportTitleBand>
+    <GroupHeaderBand Name="GroupHeader1" Top="49.25" Width="718.2" Height="37.8" Fill.Color="130, 180, 130" Condition="[Orders.CustomerID]">
+      <TextObject Name="Text1" Left="9.45" Width="699.3" Height="37.8" Text="[Orders.Customers.CompanyName]" VertAlign="Center" Font="Segoe UI, 14pt, style=Bold" TextFill.Color="White"/>
+      <DataBand Name="Data2" Top="89.05" Width="718.2" Height="47.25" DataSource="Orders" PrintIfDetailEmpty="true">
+        <TextObject Name="Text4" Left="113.4" Width="113.4" Height="28.35" Text="[Orders.OrderID]" VertAlign="Center" Font="Segoe UI, 9pt"/>
+        <TextObject Name="Text2" Left="321.3" Width="113.4" Height="28.35" Text="[Orders.OrderDate]" Format="Date" Format.Format="d" VertAlign="Center" Font="Segoe UI, 9pt"/>
+        <TextObject Name="Text7" Left="529.2" Width="132.3" Height="28.35" Text="[Orders.ShippedDate]" Format="Date" Format.Format="d" VertAlign="Center" Font="Segoe UI, 9pt"/>
+        <TextObject Name="Text5" Left="47.25" Width="66.15" Height="28.35" Text="OrderID" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold"/>
+        <TextObject Name="Text3" Left="245.7" Width="75.6" Height="28.35" Text="OrderDate" HorzAlign="Right" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold"/>
+        <TextObject Name="Text8" Left="434.7" Width="94.5" Height="28.35" Text="ShippedDate" HorzAlign="Right" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold"/>
+        <TextObject Name="Text14" Left="47.25" Top="28.35" Width="330.75" Height="18.9" Border.Lines="All" Border.Color="White" Fill.Color="181, 211, 182" Text="Product name" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold"/>
+        <TextObject Name="Text15" Left="378" Top="28.35" Width="94.5" Height="18.9" Border.Lines="All" Border.Color="White" Fill.Color="181, 211, 182" Text="Unit Price" HorzAlign="Center" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold"/>
+        <TextObject Name="Text16" Left="472.5" Top="28.35" Width="94.5" Height="18.9" Border.Lines="All" Border.Color="White" Fill.Color="181, 211, 182" Text="Quantity" HorzAlign="Center" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold"/>
+        <TextObject Name="Text27" Left="567" Top="28.35" Width="94.5" Height="18.9" Border.Lines="All" Border.Color="White" Fill.Color="181, 211, 182" Text="Discount" HorzAlign="Center" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold"/>
+        <DataBand Name="Data1" Top="138.3" Width="718.2" Height="18.9" DataSource="Order Details">
+          <TextObject Name="Text11" Left="47.25" Width="330.75" Height="18.9" Border.Lines="All" Border.Color="White" Fill.Color="181, 211, 182" Text="[Order Details.Products.ProductName]" VertAlign="Center" Font="Segoe UI, 9pt"/>
+          <TextObject Name="Text12" Left="378" Width="94.5" Height="18.9" Border.Lines="All" Border.Color="White" Fill.Color="181, 211, 182" Text="[Order Details.UnitPrice]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" VertAlign="Center" Font="Segoe UI, 9pt"/>
+          <TextObject Name="Text13" Left="472.5" Width="94.5" Height="18.9" Border.Lines="All" Border.Color="White" Fill.Color="181, 211, 182" Text="[Order Details.Quantity]" HorzAlign="Center" VertAlign="Center" Font="Segoe UI, 9pt"/>
+          <TextObject Name="Text28" Left="567" Width="94.5" Height="18.9" Border.Lines="All" Border.Color="White" Fill.Color="181, 211, 182" Text="[Order Details.Discount]" Format="Percent" Format.UseLocale="true" Format.DecimalDigits="0" HorzAlign="Center" VertAlign="Center" Font="Segoe UI, 9pt"/>
+          <DataFooterBand Name="DataFooter1" Top="159.2" Width="718.2" Height="28.35" KeepWithData="true">
+            <TextObject Name="Text9" Left="47.25" Width="614.25" Height="18.9" Border.Lines="All" Border.Color="White" Fill.Color="181, 211, 182" Text="Total this order: [SumOfOrder]" Format="Currency" Format.UseLocale="true" Format.DecimalDigits="2" HorzAlign="Right" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold"/>
+          </DataFooterBand>
+        </DataBand>
+        <Sort>
+          <Sort Expression="[Orders.OrderID]"/>
+        </Sort>
+      </DataBand>
+    </GroupHeaderBand>
+    <PageFooterBand Name="PageFooter1" Top="189.55" Width="718.2" Height="28.35" Fill.Color="WhiteSmoke">
+      <TextObject Name="Text10" Left="614.25" Width="94.5" Height="28.35" Text="[PageN]" HorzAlign="Right" VertAlign="Center" Font="Segoe UI, 9pt"/>
+      <TextObject Name="Text26" Left="9.45" Width="217.35" Height="28.35" Cursor="Hand" Hyperlink.Value="https://www.fast-report.com/products/fast-report-net" Text="Generated by FastReport" VertAlign="Center" Font="Segoe UI, 9pt, style=Underline" TextFill.Color="Blue"/>
+    </PageFooterBand>
+  </ReportPage>
+</Report>

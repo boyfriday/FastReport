@@ -1,0 +1,38 @@
+name: CI (Build & Test on Linux)
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-test:
+    name: Build & Test (.NET 8 & .NET 10 on Ubuntu)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux font dependencies for SkiaSharp
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1 fonts-dejavu-core fonts-liberation
+
+      - name: Setup .NET 8 and .NET 10 SDKs
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run unit & SkiaSharp rendering tests
+        run: |
+          dotnet test Tools/FastReport.Tests.OpenSource/FastReport.Tests.OpenSource.csproj -c Release
+          dotnet test Extras/OpenSource/FastReport.OpenSource.Export.PdfSimple/FastReport.OpenSource.Export.PdfSimple.Tests/FastReport.OpenSource.Export.PdfSimple.Tests.csproj -c Release

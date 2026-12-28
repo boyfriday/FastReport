@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Description="Demonstrates how to use the range filtering. To do this:&#13;&#10;- put two TextBox controls on a dialog form;&#13;&#10;- connect each one to the same data column (using the &quot;DataColumn&quot; property);&#13;&#10;- select the first textbox and set its &quot;FilterOperation&quot; property to &quot;GreaterThanOrEqual&quot;;&#13;&#10;- select the second textbox and set its &quot;FilterOperation&quot; property to &quot;LessThanOrEqual&quot;;&#13;&#10;- run a report.&#13;&#10;&#13;&#10;Learn about various report objects on the Fast Reports Academy channel http://fast.report/afd51" ReportInfo.Created="01/18/2008 00:04:46" ReportInfo.Modified="03/29/2023 00:47:34" ReportInfo.CreatorVersion="1.0.0.0">
+  <Styles>
+    <Style Name="EvenRows" Fill.Color="Linen" Font="Arial, 10pt"/>
+  </Styles>
+  <Dictionary>
+    <TableDataSource Name="Customers" ReferenceName="NorthWind.Customers" DataType="System.Int32" Enabled="true">
+      <Column Name="CustomerID" DataType="System.String"/>
+      <Column Name="CompanyName" DataType="System.String"/>
+      <Column Name="ContactName" DataType="System.String"/>
+      <Column Name="ContactTitle" DataType="System.String"/>
+      <Column Name="Address" DataType="System.String"/>
+      <Column Name="City" DataType="System.String"/>
+      <Column Name="Region" DataType="System.String"/>
+      <Column Name="PostalCode" DataType="System.String"/>
+      <Column Name="Country" DataType="System.String"/>
+      <Column Name="Phone" DataType="System.String"/>
+      <Column Name="Fax" DataType="System.String"/>
+    </TableDataSource>
+    <TableDataSource Name="Orders" ReferenceName="NorthWind.Orders" DataType="System.Int32" Enabled="true">
+      <Column Name="OrderID" DataType="System.Int32"/>
+      <Column Name="CustomerID" DataType="System.String"/>
+      <Column Name="EmployeeID" DataType="System.Int32"/>
+      <Column Name="OrderDate" DataType="System.DateTime"/>
+      <Column Name="RequiredDate" DataType="System.DateTime"/>
+      <Column Name="ShippedDate" DataType="System.DateTime"/>
+      <Column Name="ShipVia" DataType="System.Int32"/>
+      <Column Name="Freight" DataType="System.Decimal"/>
+      <Column Name="ShipName" DataType="System.String"/>
+      <Column Name="ShipAddress" DataType="System.String"/>
+      <Column Name="ShipCity" DataType="System.String"/>
+      <Column Name="ShipRegion" DataType="System.String"/>
+      <Column Name="ShipPostalCode" DataType="System.String"/>
+      <Column Name="ShipCountry" DataType="System.String"/>
+      <Column Name="Latitude" DataType="System.Double"/>
+      <Column Name="Longitude" DataType="System.Double"/>
+    </TableDataSource>
+    <Relation Name="CustomersOrders" ReferenceName="NorthWind.CustomersOrders" ParentDataSource="Customers" ChildDataSource="Orders" ParentColumns="CustomerID" ChildColumns="CustomerID" Enabled="true"/>
+  </Dictionary>
+  <ReportPage Name="Page1" Watermark.Font="Arial, 60pt">
+    <ReportTitleBand Name="ReportTitle1" Width="718.2" Height="47.25" CanGrow="true">
+      <TextObject Name="Text6" Width="718.2" Height="28.35" Text="CUSTOMERS ORDERS" HorzAlign="Center" VertAlign="Center" Font="Segoe UI, 14pt, style=Bold"/>
+      <TextObject Name="Text8" Top="28.35" Width="718.2" Height="18.9" Text="between [TextBox1.Text] and [TextBox2.Text]" Format="Date" Format.Format="d" HorzAlign="Center" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold"/>
+    </ReportTitleBand>
+    <PageHeaderBand Name="PageHeader1" Top="49.25" Width="718.2" Height="37.8" Fill.Color="SandyBrown">
+      <TextObject Name="Text5" Top="9.45" Width="94.5" Height="18.9" Text="OrderID" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold"/>
+      <TextObject Name="Text3" Left="103.95" Top="9.45" Width="94.5" Height="18.9" Text="OrderDate" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold"/>
+      <TextObject Name="Text7" Left="207.9" Top="9.45" Width="302.4" Height="18.9" Text="CompanyName" VertAlign="Center" Font="Segoe UI, 9pt, style=Bold"/>
+    </PageHeaderBand>
+    <DataBand Name="Data2" Top="89.05" Width="718.2" Height="18.9" EvenStyle="EvenRows" DataSource="Orders">
+      <TextObject Name="Text4" Width="94.5" Height="18.9" Text="[Orders.OrderID]" VertAlign="Center" Font="Segoe UI, 9pt"/>
+      <TextObject Name="Text2" Left="103.95" Width="94.5" Height="18.9" Text="[Orders.OrderDate]" Format="Date" Format.Format="d" VertAlign="Center" Font="Segoe UI, 9pt"/>
+      <TextObject Name="Text1" Left="207.9" Width="302.4" Height="18.9" Text="[Orders.Customers.CompanyName]" VertAlign="Center" Font="Segoe UI, 9pt"/>
+    </DataBand>
+    <PageFooterBand Name="PageFooter1" Top="109.95" Width="718.2" Height="28.35" Fill.Color="WhiteSmoke">
+      <TextObject Name="Text10" Left="614.25" Width="94.5" Height="28.35" Text="[PageN]" HorzAlign="Right" VertAlign="Center" Font="Segoe UI, 9pt"/>
+      <TextObject Name="Text12" Left="9.45" Width="217.35" Height="28.35" Cursor="Hand" Hyperlink.Value="https://www.fast-report.com/products/fast-report-net" Text="Generated by FastReport" VertAlign="Center" Font="Segoe UI, 9pt, style=Underline" TextFill.Color="Blue"/>
+    </PageFooterBand>
+  </ReportPage>
+  <DialogPage Name="Form1" AcceptButton="btnOK" CancelButton="btnCancel" AutoScaleDimensions="192, 192" Font="Segoe UI, 9pt" ClientSize="442, 410">
+    <LabelControl Name="Label1" Left="24" Top="28" Width="217" Font="Segoe UI, 9pt" TabIndex="4" Text="Order number from:"/>
+    <LabelControl Name="Label2" Left="24" Top="164" Width="31" Font="Segoe UI, 9pt" TabIndex="5" Text="to:"/>
+    <TextBoxControl Name="TextBox1" Left="24" Top="84" Width="392" Height="40" BackColor="255, 255, 255" Font="Segoe UI, 9pt" TabIndex="6" Text="10200" DataColumn="Orders.OrderID" FilterOperation="GreaterThanOrEqual"/>
+    <TextBoxControl Name="TextBox2" Left="24" Top="212" Width="392" Height="40" BackColor="255, 255, 255" Font="Segoe UI, 9pt" TabIndex="7" Text="10300" DataColumn="Orders.OrderID" FilterOperation="LessThanOrEqual"/>
+    <ButtonControl Name="btnOK" Left="108" Top="336" Width="150" Height="46" Font="Segoe UI, 9pt" TabIndex="1" Text="OK" DialogResult="OK"/>
+    <ButtonControl Name="btnCancel" Left="268" Top="336" Width="150" Height="46" Font="Segoe UI, 9pt" TabIndex="2" Text="Cancel" DialogResult="Cancel"/>
+  </DialogPage>
+</Report>

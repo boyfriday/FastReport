@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup>
+    <SlnDir>$(MSBuildThisFileDirectory)..</SlnDir>
+    <Authors>Fast Reports Inc.</Authors>
+    <Company>Fast Reports Inc.</Company>
+    <Product>FastReport</Product>
+    <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.Compat</PackageId>
+    <AssemblyName>FastReport.Compat.Skia</AssemblyName>
+    <Version>2026.2.0</Version>
+    <Copyright>Copyright © Fast Reports Inc. 2007-2026</Copyright>
+    <PackageProjectUrl>https://www.fast-report.com/products/fast-report-net</PackageProjectUrl>
+    <PackageTags>reporting, reports, pdf, html, mvc, core</PackageTags>
+    <RepositoryUrl>https://github.com/boyfriday/fastreport-open-source-skia</RepositoryUrl>
+    <RepositoryType>GIT</RepositoryType>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <Description>Common Skia-backed compatible types for FastReport OpenSource on .NET 8 and .NET 10</Description>
+    <PackageIconFileName>frlogo192.png</PackageIconFileName>
+    <PackageIcon>$(PackageIconFileName)</PackageIcon>
+    <PackageIconUrl />
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\..\FastReport.OpenSource.snk</AssemblyOriginatorKeyFile>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <SourceCode>$(MSBuildThisFileDirectory)shared</SourceCode>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)'!='Debug'">
+    <DebugType>portable</DebugType>
+    <Optimize>true</Optimize>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(SourceCode)\**\*.cs"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(SlnDir)\Pack\$(PackageIconFileName)">
+      <Pack>True</Pack>
+      <Visible>false</Visible>
+      <PackagePath></PackagePath>
+    </None>
+    <None Include="$(SlnDir)\Pack\$(PackageId)\**">
+      <Pack>True</Pack>
+      <PackagePath></PackagePath>
+      <Visible>false</Visible>
+    </None>
+  </ItemGroup>
+
+</Project>

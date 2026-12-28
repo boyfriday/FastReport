@@ -31,7 +31,7 @@
       - Band-oriented report generator with 13 band types, sub-reports, tables, matrices, barcodes, shapes, images, and report inheritance.
       - Export to HTML, BMP, PNG, JPEG, GIF, TIFF, and PDF (via FastReport.OpenSource.Export.PdfSimple.Skia).
     </Description>
-    <RepositoryUrl>https://github.com/boyfriday/fastreport-open-source-skia</RepositoryUrl>
+    <RepositoryUrl>https://github.com/boyfriday/FastReport</RepositoryUrl>
 
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <IncludeSymbols>true</IncludeSymbols>

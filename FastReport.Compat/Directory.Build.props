@@ -12,7 +12,7 @@
     <Copyright>Copyright © Fast Reports Inc. 2007-2026</Copyright>
     <PackageProjectUrl>https://www.fast-report.com/products/fast-report-net</PackageProjectUrl>
     <PackageTags>reporting, reports, pdf, html, mvc, core</PackageTags>
-    <RepositoryUrl>https://github.com/boyfriday/fastreport-open-source-skia</RepositoryUrl>
+    <RepositoryUrl>https://github.com/boyfriday/FastReport</RepositoryUrl>
     <RepositoryType>GIT</RepositoryType>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <Description>Common Skia-backed compatible types for FastReport OpenSource on .NET 8 and .NET 10</Description>

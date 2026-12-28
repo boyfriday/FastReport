@@ -12,7 +12,7 @@
     <AssemblyName>FastReport.SkiaDrawing</AssemblyName>
     <RootNamespace>System.Drawing</RootNamespace>
     <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.iTOSConsult.Drawing</PackageId>
-    <RepositoryUrl>https://github.com/boyfriday/fastreport-open-source-skia</RepositoryUrl>
+    <RepositoryUrl>https://github.com/boyfriday/FastReport</RepositoryUrl>
     <Version>2026.2.1</Version>
     <Authors>Fast Reports Inc.;OpenSource Contributors</Authors>
     <Company>Fast Reports Inc.</Company>
@@ -21,7 +21,7 @@
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <PackageLicenseFile>FastReport MIT license.md</PackageLicenseFile>
     <PackageIcon>frlogo192.png</PackageIcon>
-    <PackageProjectUrl>https://github.com/boyfriday/fastreport-open-source-skia</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/boyfriday/FastReport</PackageProjectUrl>
     <PackageTags>reporting, reports, skia, skiasharp, drawing, linux, net10, fastreport</PackageTags>
     <Description>
       Cross-platform MIT-licensed SkiaSharp drawing backend for FastReport OpenSource on .NET 8 and .NET 10.

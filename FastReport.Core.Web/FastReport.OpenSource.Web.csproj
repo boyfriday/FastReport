@@ -52,7 +52,7 @@
       ASP.NET Core WebReport integration for FastReport Open Source (SkiaSharp edition) on .NET 8 and .NET 10.
       Uses SkiaSharp and SkiaSharp.NativeAssets.Linux instead of System.Drawing.Common for cross-platform web reporting.
     </Description>
-    <RepositoryUrl>https://github.com/boyfriday/fastreport-open-source-skia</RepositoryUrl>
+    <RepositoryUrl>https://github.com/boyfriday/FastReport</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>

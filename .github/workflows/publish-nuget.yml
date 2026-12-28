@@ -48,7 +48,7 @@ jobs:
             8.0.x
             10.0.x
 
-      - name: Setup Node.js (for FastReport.OpenSource.Skia.iTOSConsult.Web assets)
+      - name: Setup Node.js (for iTOSConsult.FastReport.OpenSource.Skia.Web assets)
         uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -130,11 +130,11 @@ jobs:
           SOURCE="https://api.nuget.org/v3/index.json"
 
           for pkg in \
-            "${PREFIX}FastReport.OpenSource.Skia.iTOSConsult.Drawing.${VERSION}.nupkg" \
-            "${PREFIX}FastReport.OpenSource.Skia.iTOSConsult.Compat.${VERSION}.nupkg" \
-            "${PREFIX}FastReport.OpenSource.Skia.iTOSConsult.${VERSION}.nupkg" \
-            "${PREFIX}FastReport.OpenSource.Skia.iTOSConsult.Export.PdfSimple.${VERSION}.nupkg" \
-            "${PREFIX}FastReport.OpenSource.Skia.iTOSConsult.Web.${VERSION}.nupkg"
+            "${PREFIX}iTOSConsult.FastReport.OpenSource.Skia.Drawing.${VERSION}.nupkg" \
+            "${PREFIX}iTOSConsult.FastReport.OpenSource.Skia.Compat.${VERSION}.nupkg" \
+            "${PREFIX}iTOSConsult.FastReport.OpenSource.Skia.${VERSION}.nupkg" \
+            "${PREFIX}iTOSConsult.FastReport.OpenSource.Skia.Export.PdfSimple.${VERSION}.nupkg" \
+            "${PREFIX}iTOSConsult.FastReport.OpenSource.Skia.Web.${VERSION}.nupkg"
           do
             echo "Pushing fr_packages/$pkg ..."
             dotnet nuget push "fr_packages/$pkg" \

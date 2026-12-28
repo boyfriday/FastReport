@@ -11,7 +11,7 @@
 
     <AssemblyName>FastReport.SkiaDrawing</AssemblyName>
     <RootNamespace>System.Drawing</RootNamespace>
-    <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.iTOSConsult.Drawing</PackageId>
+    <PackageId>$(PackageIdPrefix)iTOSConsult.FastReport.OpenSource.Skia.Drawing</PackageId>
     <RepositoryUrl>https://github.com/boyfriday/FastReport</RepositoryUrl>
     <Version>2026.2.1</Version>
     <Authors>Fast Reports Inc.;OpenSource Contributors</Authors>

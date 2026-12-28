@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
 
-    <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.iTOSConsult.Web</PackageId>
+    <PackageId>$(PackageIdPrefix)iTOSConsult.FastReport.OpenSource.Skia.Web</PackageId>
 
     <Designer>true</Designer>
 

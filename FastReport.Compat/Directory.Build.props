@@ -6,7 +6,7 @@
     <Authors>Fast Reports Inc.</Authors>
     <Company>Fast Reports Inc.</Company>
     <Product>FastReport</Product>
-    <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.iTOSConsult.Compat</PackageId>
+    <PackageId>$(PackageIdPrefix)iTOSConsult.FastReport.OpenSource.Skia.Compat</PackageId>
     <AssemblyName>FastReport.Compat.Skia</AssemblyName>
     <Version>2026.2.1</Version>
     <Copyright>Copyright © Fast Reports Inc. 2007-2026</Copyright>

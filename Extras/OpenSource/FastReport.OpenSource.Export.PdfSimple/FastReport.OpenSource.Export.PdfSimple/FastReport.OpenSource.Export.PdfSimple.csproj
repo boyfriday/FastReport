@@ -17,7 +17,7 @@
     <PackageProjectUrl>https://www.fast-report.com/products/fast-report-net</PackageProjectUrl>
     <Authors>Fast Reports Inc.</Authors>
     <Product>FastReport</Product>
-    <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.iTOSConsult.Export.PdfSimple</PackageId>
+    <PackageId>$(PackageIdPrefix)iTOSConsult.FastReport.OpenSource.Skia.Export.PdfSimple</PackageId>
     <PackageTags>reporting, reports, pdf, core, skia, skiasharp, linux, net10</PackageTags>
     <Version>2026.2.1</Version>
     <Configurations>Debug;Release</Configurations>

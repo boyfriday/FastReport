@@ -18,7 +18,7 @@
     <PackageProjectUrl>https://www.fast-report.com/products/fast-report-net</PackageProjectUrl>
     <Authors>Fast Reports Inc.</Authors>
     <Product>FastReport</Product>
-    <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.iTOSConsult</PackageId>
+    <PackageId>$(PackageIdPrefix)iTOSConsult.FastReport.OpenSource.Skia</PackageId>
     <PackageIconUrl></PackageIconUrl>
     <PackageTags>reporting, reports, pdf, html, mvc, core, skia, skiasharp, linux, net10</PackageTags>
     <Version>2026.2.1</Version>
@@ -67,7 +67,7 @@
       <Pack>True</Pack>
       <PackagePath></PackagePath>
     </None>
-    <None Include="..\Pack\FastReport.OpenSource.Skia.iTOSConsult\**">
+    <None Include="..\Pack\iTOSConsult.FastReport.OpenSource.Skia\**">
       <Visible>false</Visible>
       <Pack>True</Pack>
       <PackagePath></PackagePath>

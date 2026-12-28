@@ -7,7 +7,7 @@
 
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <DefineConstants>OPENSOURCE;SKIA;</DefineConstants>
-    <Version>2026.2.0</Version>
+    <Version>2026.2.1</Version>
     <PackageLicenseFile>FastReport MIT license.md</PackageLicenseFile>
     <Configurations>Debug;Release</Configurations>
 

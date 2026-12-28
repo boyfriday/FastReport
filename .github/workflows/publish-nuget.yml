@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Package version to publish (e.g. 2026.2.0)'
+        description: 'Package version to publish (e.g. 2026.2.1)'
         required: true
-        default: '2026.2.0'
+        default: '2026.2.1'
         type: string
       package_id_prefix:
         description: 'Optional NuGet PackageId prefix (e.g. BoyFriday. if FastReport.* is reserved on nuget.org)'

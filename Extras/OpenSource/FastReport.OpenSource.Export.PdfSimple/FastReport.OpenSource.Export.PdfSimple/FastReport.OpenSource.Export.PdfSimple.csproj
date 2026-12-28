@@ -19,7 +19,7 @@
     <Product>FastReport</Product>
     <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.iTOSConsult.Export.PdfSimple</PackageId>
     <PackageTags>reporting, reports, pdf, core, skia, skiasharp, linux, net10</PackageTags>
-    <Version>2026.2.0</Version>
+    <Version>2026.2.1</Version>
     <Configurations>Debug;Release</Configurations>
     <Description>
       Simple PDF export plugin for FastReport Open Source (SkiaSharp edition) on .NET 8 and .NET 10.

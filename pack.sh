@@ -4,7 +4,7 @@ set +v
 # --version 1.0.0 for use version
 
 WITH_OUT_DEBUG=false
-FRVERSION="2026.2.0"
+FRVERSION="2026.2.1"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --version) FRVERSION="$2"; shift 2 ;;

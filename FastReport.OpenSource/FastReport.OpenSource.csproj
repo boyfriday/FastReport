@@ -21,7 +21,7 @@
     <PackageId>$(PackageIdPrefix)FastReport.OpenSource.Skia.iTOSConsult</PackageId>
     <PackageIconUrl></PackageIconUrl>
     <PackageTags>reporting, reports, pdf, html, mvc, core, skia, skiasharp, linux, net10</PackageTags>
-    <Version>2026.2.0</Version>
+    <Version>2026.2.1</Version>
     <Configurations>Debug;Release</Configurations>
     <AssemblyName>FastReport</AssemblyName>
     <RootNamespace>FastReport</RootNamespace>
